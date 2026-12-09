@@ -29,12 +29,16 @@ void listContacts(AddressBook *addressBook)
     printf("------------------------------------------------------------\n");
 }
 
-void initialize(AddressBook *addressBook) {
+void initialize(AddressBook *addressBook)
+{
     addressBook->contactCount = 0;
-    populateAddressBook(addressBook);
-    
-    // Load contacts from file during initialization (After files)
-    //loadContactsFromFile(addressBook);
+
+    loadContactsFromFile(addressBook);
+
+    if (addressBook->contactCount == 0)
+    {
+        populateAddressBook(addressBook);
+    }
 }
 
 void saveAndExit(AddressBook *addressBook) {
